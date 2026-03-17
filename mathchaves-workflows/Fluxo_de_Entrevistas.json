@@ -1,0 +1,955 @@
+{
+  "name": "Fluxo de Entrevistas",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Trigger:\n- Gatilho para iniciar uma ação\n- evento predefinido\n",
+        "height": 112
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        -272
+      ],
+      "id": "16baf1e4-1c25-436c-8af5-dc86612c6bfd",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Node:\n- O que fazer após o comando do trigger\n",
+        "height": 112
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        -144
+      ],
+      "id": "da62d913-5887-4ae8-8601-ac7a6f6ac54d",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "formTitle": "Entrevista",
+        "formDescription": "Preencha os dados corretamente para seguir com o processo seletivo.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nome Completo",
+              "placeholder": "Digite o seu nome completo",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "Digite o seu email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Cargo",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Desenvolvedor Junior"
+                  },
+                  {
+                    "option": "Desenvolvedor Sênior"
+                  },
+                  {
+                    "option": "Analista de QA"
+                  },
+                  {
+                    "option": "Administrador de BD"
+                  },
+                  {
+                    "option": "Analista de Suporte"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Pretenção Salarial",
+              "fieldType": "number",
+              "placeholder": "Quanto almeja ganhar "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "53e19a8e-28ce-44eb-9560-87333b3a5d0d",
+      "name": "Capitação de dados",
+      "webhookId": "3bd0c967-dc6f-4746-8c2e-7d1099cc674b"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f2f61cd9-6019-47c4-a124-fd52ceeebb35",
+              "leftValue": "={{ $json['Pretenção Salarial'] }}",
+              "rightValue": 7000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "dc353ba0-064e-4413-a988-c3e7d28c6184",
+      "name": "separa salários maiores que 7.000"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Capitação de dados').item.json.Email }}",
+        "subject": "Obrigado Pelo interesse",
+        "emailType": "text",
+        "message": "=Prezado(a) {{ $('Capitação de dados').item.json['Nome Completo'] }},\n\nAgradecemos o seu interesse em fazer parte da equipe e por dedicar seu tempo e esforço para participar do nosso processo seletivo para a vaga de {{ $('Capitação de dados').item.json.Cargo }}.\n\nFoi um prazer conhecê-lo(a) e aprender mais sobre suas experiências e qualificações. Após uma cuidadosa avaliação de todos os candidatos, informamos que, infelizmente, não poderemos avançar com a sua candidatura neste momento.\n\nA decisão foi difícil devido ao alto nível dos participantes, e valorizamos muito o conhecimento e as habilidades que você compartilhou conosco. Guardaremos o seu currículo em nosso banco de talentos para futuras oportunidades que possam ser mais alinhadas ao seu perfil.\n\nDesejamos muito sucesso em sua trajetória profissional e agradecemos novamente pelo seu interesse em nossa empresa.\n\nCaso haja novas oportunidades que possam ser do seu interesse, entraremos em contato.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "05690a4a-099f-4bca-8a01-ed27aabf5d9d",
+      "name": "salario alto",
+      "webhookId": "7ab0f495-599e-4b15-8661-43792e2e4217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LInljXSoZY8XvwPS",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1clMpT9PldatjedpcY8mMgY7ufEpnl3Ln3WhhZR2OFag",
+          "mode": "list",
+          "cachedResultName": "Candidatos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1clMpT9PldatjedpcY8mMgY7ufEpnl3Ln3WhhZR2OFag/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1clMpT9PldatjedpcY8mMgY7ufEpnl3Ln3WhhZR2OFag/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nome": "={{ $('Capitação de dados').item.json['Nome Completo'] }}",
+            "Email": "={{ $('Capitação de dados').item.json.Email }}",
+            "Cargo": "={{ $('Capitação de dados').item.json.Cargo }}",
+            "Pretensão": "={{ $('Capitação de dados').item.json['Pretenção Salarial'] }}",
+            "Data cadastro": "={{ $now.format('dd/MM/yyyy') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cargo",
+              "displayName": "Cargo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pretensão",
+              "displayName": "Pretensão",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data cadastro",
+              "displayName": "Data cadastro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Entrevista",
+              "displayName": "Entrevista",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        96
+      ],
+      "id": "1af861e8-613d-4f5d-9948-3e972abb9fec",
+      "name": "Salva candidatos compatives salario",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EsDkDI5Y3S8R8IdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Capitação de dados').item.json.Cargo }}",
+                    "rightValue": "Desenvolvedor Junior",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "f3e31e2a-8f45-4f8f-b71c-130e5d5a99b5"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "DJ"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "352d8ffc-d344-4ffa-8c04-c14afb4feeed",
+                    "leftValue": "={{ $('Capitação de dados').item.json.Cargo }}",
+                    "rightValue": "Desenvolvedor Sênior",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "DS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fb31bcb9-dca2-4fab-b619-a3d2c5f1074d",
+                    "leftValue": "={{ $('Capitação de dados').item.json.Cargo }}",
+                    "rightValue": "Analista de QA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "QA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "9542dfd7-a698-4f13-80c3-93dcf7f9758b",
+                    "leftValue": "={{ $('Capitação de dados').item.json.Cargo }}",
+                    "rightValue": "Administrador de BD",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "BD"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "56beb60c-05b5-4f20-aec1-ab3c06b2d8e2",
+                    "leftValue": "={{ $('Capitação de dados').item.json.Cargo }}",
+                    "rightValue": "Analista de Suporte",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SUP"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        96
+      ],
+      "id": "98debf0a-7a99-4cb8-b9e3-dfae00089007",
+      "name": "verifica cargo"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Capitação de dados').item.json.Email }}",
+        "subject": "=Atualização para vaga de {{ $('Capitação de dados').item.json.Cargo }}",
+        "emailType": "text",
+        "message": "=Prezado(a) {{ $('Capitação de dados').item.json['Nome Completo'] }},\n\nÉ com grande satisfação que entramos em contato para comunicar que você foi selecionado(a) para a posição de {{ $('Capitação de dados').item.json.Cargo }}!\n\nA sua experiência, competências e o entusiasmo demonstrado durante todo o processo seletivo foram decisivos para essa escolha. Acreditamos que o seu perfil tem tudo a ver com a nossa equipe e nossos objetivos.\n\nEm breve, nossa equipe do Departamento Pessoal / Recursos Humanos entrará em contato para compartilhar os detalhes sobre os próximos passos, incluindo informações sobre documentação, data de início e demais orientações.\n\nMais uma vez, parabéns pela conquista! Estamos ansiosos para tê-lo(a) conosco e contribuir para o seu crescimento profissional.\n\nQualquer dúvida até lá, você pode responder a este e-mail.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        -96
+      ],
+      "id": "4a8b3c50-e4d1-43e6-a201-53e34a1de70f",
+      "name": "email dev junior",
+      "webhookId": "7ab0f495-599e-4b15-8661-43792e2e4217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LInljXSoZY8XvwPS",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Capitação de dados').item.json.Email }}",
+        "subject": "Obrigado Pelo interesse",
+        "emailType": "text",
+        "message": "=Prezado(a) {{ $('Capitação de dados').item.json['Nome Completo'] }},\n\nÉ com grande satisfação que entramos em contato para comunicar que você foi selecionado(a) para a posição de {{ $('Capitação de dados').item.json.Cargo }}!\n\nA sua experiência, competências e o entusiasmo demonstrado durante todo o processo seletivo foram decisivos para essa escolha. Acreditamos que o seu perfil tem tudo a ver com a nossa equipe e nossos objetivos.\n\nEm breve, nossa equipe do Departamento Pessoal / Recursos Humanos entrará em contato para compartilhar os detalhes sobre os próximos passos, incluindo informações sobre documentação, data de início e demais orientações.\n\nMais uma vez, parabéns pela conquista! Estamos ansiosos para tê-lo(a) conosco e contribuir para o seu crescimento profissional.\n\nQualquer dúvida até lá, você pode responder a este e-mail.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        48
+      ],
+      "id": "ffe57b32-0066-4495-b904-babeb5034daa",
+      "name": "email dev senior",
+      "webhookId": "7ab0f495-599e-4b15-8661-43792e2e4217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LInljXSoZY8XvwPS",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Capitação de dados').item.json.Email }}",
+        "subject": "Obrigado Pelo interesse",
+        "emailType": "text",
+        "message": "=Prezado(a) {{ $('Capitação de dados').item.json['Nome Completo'] }},\n\nÉ com grande satisfação que entramos em contato para comunicar que você foi selecionado(a) para a posição de {{ $('Capitação de dados').item.json.Cargo }}!\n\nA sua experiência, competências e o entusiasmo demonstrado durante todo o processo seletivo foram decisivos para essa escolha. Acreditamos que o seu perfil tem tudo a ver com a nossa equipe e nossos objetivos.\n\nEm breve, nossa equipe do Departamento Pessoal / Recursos Humanos entrará em contato para compartilhar os detalhes sobre os próximos passos, incluindo informações sobre documentação, data de início e demais orientações.\n\nMais uma vez, parabéns pela conquista! Estamos ansiosos para tê-lo(a) conosco e contribuir para o seu crescimento profissional.\n\nQualquer dúvida até lá, você pode responder a este e-mail.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        176
+      ],
+      "id": "8d59833d-6fcf-4e70-9385-33726e61c1af",
+      "name": "email QA",
+      "webhookId": "7ab0f495-599e-4b15-8661-43792e2e4217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LInljXSoZY8XvwPS",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Capitação de dados').item.json.Email }}",
+        "subject": "Obrigado Pelo interesse",
+        "emailType": "text",
+        "message": "=Prezado(a) {{ $('Capitação de dados').item.json['Nome Completo'] }},\n\nÉ com grande satisfação que entramos em contato para comunicar que você foi selecionado(a) para a posição de {{ $('Capitação de dados').item.json.Cargo }}!\n\nA sua experiência, competências e o entusiasmo demonstrado durante todo o processo seletivo foram decisivos para essa escolha. Acreditamos que o seu perfil tem tudo a ver com a nossa equipe e nossos objetivos.\n\nEm breve, nossa equipe do Departamento Pessoal / Recursos Humanos entrará em contato para compartilhar os detalhes sobre os próximos passos, incluindo informações sobre documentação, data de início e demais orientações.\n\nMais uma vez, parabéns pela conquista! Estamos ansiosos para tê-lo(a) conosco e contribuir para o seu crescimento profissional.\n\nQualquer dúvida até lá, você pode responder a este e-mail.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        304
+      ],
+      "id": "d0b5ab2c-967c-4a94-a05c-65ad2ac15cce",
+      "name": "email ADM BD",
+      "webhookId": "7ab0f495-599e-4b15-8661-43792e2e4217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LInljXSoZY8XvwPS",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Capitação de dados').item.json.Email }}",
+        "subject": "Obrigado Pelo interesse",
+        "emailType": "text",
+        "message": "=Prezado(a) {{ $('Capitação de dados').item.json['Nome Completo'] }},\n\nÉ com grande satisfação que entramos em contato para comunicar que você foi selecionado(a) para a posição de {{ $('Capitação de dados').item.json.Cargo }}!\n\nA sua experiência, competências e o entusiasmo demonstrado durante todo o processo seletivo foram decisivos para essa escolha. Acreditamos que o seu perfil tem tudo a ver com a nossa equipe e nossos objetivos.\n\nEm breve, nossa equipe do Departamento Pessoal / Recursos Humanos entrará em contato para compartilhar os detalhes sobre os próximos passos, incluindo informações sobre documentação, data de início e demais orientações.\n\nMais uma vez, parabéns pela conquista! Estamos ansiosos para tê-lo(a) conosco e contribuir para o seu crescimento profissional.\n\nQualquer dúvida até lá, você pode responder a este e-mail.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        432
+      ],
+      "id": "dd5c6f59-ecfb-4b4d-99ec-bebae2961875",
+      "name": "email SUP",
+      "webhookId": "7ab0f495-599e-4b15-8661-43792e2e4217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LInljXSoZY8XvwPS",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        144
+      ],
+      "id": "6206e3d1-e411-46bb-8c4d-570fe11ede42",
+      "name": "União de fluxo"
+    },
+    {
+      "parameters": {
+        "sendTo": "henmatheus804@gmail.com",
+        "subject": "=Novo Candidato!",
+        "emailType": "text",
+        "message": "=um novo candidato foi adicionado na planilha!\n\nele esta se candidatando para a vaga de {{ $('Capitação de dados').item.json.Cargo }}\n\nanalizar o perfil do candidato e eviar um feedback o quanto antes",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1616,
+        144
+      ],
+      "id": "fcfc04a7-0318-4150-bf44-7aeee79d4a68",
+      "name": "Email para o gestor da vaga",
+      "webhookId": "7ab0f495-599e-4b15-8661-43792e2e4217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LInljXSoZY8XvwPS",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e52a5959-1037-4f17-9bdd-07b0e741115b",
+              "leftValue": "={{ $('Capitação de dados').item.json['Pretenção Salarial'] }}",
+              "rightValue": 3000,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1328,
+        -96
+      ],
+      "id": "735cd311-41e9-4040-994a-7f7da60cf08c",
+      "name": "Filtro salarial"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "henmatheus804@gmail.com",
+          "mode": "list",
+          "cachedResultName": "henmatheus804@gmail.com"
+        },
+        "start": "={{ $now.plus(1, 'day') }}",
+        "end": "={{ $now.plus(1, 'day').plus(1, 'hour') }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ $('Capitação de dados').item.json.Email }}"
+          ],
+          "summary": "=Entrevista com um novo candidato da vaga {{ $('Capitação de dados').item.json.Cargo }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        1536,
+        -96
+      ],
+      "id": "afd19c7e-5b84-49b7-a666-8b4785a87ecb",
+      "name": "marcando entrevista ",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "WQXE5XMMD6rAYO5F",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1clMpT9PldatjedpcY8mMgY7ufEpnl3Ln3WhhZR2OFag",
+          "mode": "list",
+          "cachedResultName": "Candidatos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1clMpT9PldatjedpcY8mMgY7ufEpnl3Ln3WhhZR2OFag/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1clMpT9PldatjedpcY8mMgY7ufEpnl3Ln3WhhZR2OFag/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Capitação de dados').item.json.Email }}",
+            "Entrevista": "={{ $json.htmlLink }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Cargo",
+              "displayName": "Cargo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pretensão",
+              "displayName": "Pretensão",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data cadastro",
+              "displayName": "Data cadastro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Entrevista",
+              "displayName": "Entrevista",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1744,
+        -96
+      ],
+      "id": "096efc68-210d-42b7-aaee-d4ec6a8378c0",
+      "name": "link do calendario dia da entrevista",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EsDkDI5Y3S8R8IdI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "henmatheus804@gmail.com",
+        "subject": "=Entrevista Marcada!",
+        "emailType": "text",
+        "message": "=Parabens, sua entrevista for marcada!\n\nela esta marcada para: {{ $('marcando entrevista ').item.json.start.dateTime }}\n\no link do agendamento é: {{ $('marcando entrevista ').item.json.htmlLink }}",
+        "options": {
+          "appendAttribution": false,
+          "ccList": "={{ $('Capitação de dados').item.json.Email }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1952,
+        -96
+      ],
+      "id": "4834c0cd-e903-433e-a2ed-863d29d1c446",
+      "name": "marcando a entrevista",
+      "webhookId": "7ab0f495-599e-4b15-8661-43792e2e4217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LInljXSoZY8XvwPS",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Capitação de dados": {
+      "main": [
+        [
+          {
+            "node": "separa salários maiores que 7.000",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "separa salários maiores que 7.000": {
+      "main": [
+        [
+          {
+            "node": "salario alto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Salva candidatos compatives salario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salva candidatos compatives salario": {
+      "main": [
+        [
+          {
+            "node": "verifica cargo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "verifica cargo": {
+      "main": [
+        [
+          {
+            "node": "email dev junior",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "email dev senior",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "email QA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "email ADM BD",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "email SUP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "email dev junior": {
+      "main": [
+        [
+          {
+            "node": "União de fluxo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filtro salarial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "email dev senior": {
+      "main": [
+        [
+          {
+            "node": "União de fluxo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "email QA": {
+      "main": [
+        [
+          {
+            "node": "União de fluxo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "email ADM BD": {
+      "main": [
+        [
+          {
+            "node": "União de fluxo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "email SUP": {
+      "main": [
+        [
+          {
+            "node": "União de fluxo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filtro salarial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "União de fluxo": {
+      "main": [
+        [
+          {
+            "node": "Email para o gestor da vaga",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtro salarial": {
+      "main": [
+        [
+          {
+            "node": "marcando entrevista ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "marcando entrevista ": {
+      "main": [
+        [
+          {
+            "node": "link do calendario dia da entrevista",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "link do calendario dia da entrevista": {
+      "main": [
+        [
+          {
+            "node": "marcando a entrevista",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 1,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
